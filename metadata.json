@@ -1,0 +1,6 @@
+{
+  "name": "VoxelCraft",
+  "description": "VoxelCraft: Realm Explorer — Interactive 3D voxel sandbox world with procedural multi-biome terrain, crafting synthesizer, and real-time block building.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

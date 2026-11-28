@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private explorer progression, unlocked characters, skills, missions, inventory, and active world changes for a signed-in player.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Explorer display name.",
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL.",
+          "maxLength": 500
+        },
+        "level": {
+          "type": "number",
+          "description": "Current explorer level (1-100)."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Accumulated experience points toward next level."
+        },
+        "coins": {
+          "type": "number",
+          "description": "Suncoins currency balance."
+        },
+        "skillPoints": {
+          "type": "number",
+          "description": "Unspent skill points."
+        },
+        "activeCharacterId": {
+          "type": "string",
+          "description": "Selected playable character ID.",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unlockedCharacters": {
+          "type": "array",
+          "description": "List of unlocked character IDs (max 10)."
+        },
+        "unlockedSkills": {
+          "type": "array",
+          "description": "List of unlocked skill IDs (max 20)."
+        },
+        "discoveredLocations": {
+          "type": "array",
+          "description": "List of discovered world landmark IDs (max 20)."
+        },
+        "ownedGear": {
+          "type": "array",
+          "description": "List of owned protected adventure tool/weapon IDs (max 20)."
+        },
+        "equippedGearId": {
+          "type": "string",
+          "description": "Currently equipped adventure tool/weapon ID.",
+          "maxLength": 40
+        },
+        "inventory": {
+          "type": "object",
+          "description": "Map of block slug to integer quantity."
+        },
+        "missionStates": {
+          "type": "object",
+          "description": "Map of mission ID to progress and status object."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Lifetime gameplay statistics map."
+        },
+        "activeSeed": {
+          "type": "number",
+          "description": "Current procedural world seed."
+        },
+        "worldDeltas": {
+          "type": "object",
+          "description": "Map of coordinate key 'x,y,z' to modified BlockType integer (max 500 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "level",
+        "xp",
+        "coins",
+        "skillPoints",
+        "activeCharacterId",
+        "unlockedCharacters",
+        "unlockedSkills",
+        "discoveredLocations",
+        "ownedGear",
+        "equippedGearId",
+        "inventory",
+        "missionStates",
+        "stats",
+        "activeSeed",
+        "worldDeltas",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorldSave": {
+      "title": "WorldSave",
+      "description": "Named world snapshot saved under a player's account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "User-provided name for the realm snapshot.",
+          "maxLength": 60
+        },
+        "seed": {
+          "type": "number",
+          "description": "Procedural world seed."
+        },
+        "biome": {
+          "type": "string",
+          "description": "Primary biome name at save time.",
+          "maxLength": 60
+        },
+        "blockCount": {
+          "type": "number",
+          "description": "Total active voxel count."
+        },
+        "deltas": {
+          "type": "object",
+          "description": "Map of coordinate key to modified BlockType integer (max 500 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of snapshot creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of snapshot update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "seed",
+        "biome",
+        "blockCount",
+        "deltas",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private explorer profile and progression state, strictly accessible only by the authenticated owner."
+    },
+    "/users/{userId}/worldSaves/{saveId}": {
+      "schema": {
+        "$ref": "#/entities/WorldSave"
+      },
+      "description": "Named world terrain snapshots owned by the player."
+    }
+  }
+}

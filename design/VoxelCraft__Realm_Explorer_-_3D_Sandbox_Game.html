@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-container":"#00374d","tertiary":"#ffddcb","surface-container-high":"#232c21","on-error-container":"#ffdad6","surface-container":"#192217","surface":"#0d150c","on-surface":"#dbe6d5","on-primary-fixed-variant":"#005310","primary-container":"#38e54d","surface-dim":"#0d150c","background":"#0d150c","inverse-primary":"#006e19","on-background":"#dbe6d5","primary-fixed":"#71ff73","inverse-surface":"#dbe6d5","on-tertiary-fixed-variant":"#753400","surface-container-highest":"#2e372c","surface-container-lowest":"#081007","secondary":"#7bd0ff","on-secondary-fixed":"#001e2c","tertiary-fixed-dim":"#ffb68b","inverse-on-surface":"#2a3327","secondary-fixed-dim":"#7bd0ff","outline":"#869580","on-secondary":"#00354a","outline-variant":"#3c4b39","surface-variant":"#2e372c","secondary-container":"#00a6e0","on-primary-fixed":"#002203","on-secondary-fixed-variant":"#004c69","on-tertiary-container":"#883e00","error":"#ffb4ab","surface-tint":"#36e44c","secondary-fixed":"#c4e7ff","surface-bright":"#323c30","primary":"#7cff7b","surface-container-low":"#151e13","on-tertiary-fixed":"#321200","tertiary-fixed":"#ffdbc8","primary-fixed-dim":"#36e44c","tertiary-container":"#ffb88e","on-primary":"#003908","on-surface-variant":"#bbcbb5","on-error":"#690005","on-primary-container":"#006115","error-container":"#93000a","on-tertiary":"#522300"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-desktop":"1.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","margin-desktop":"2.5rem","margin":"1rem","gutter":"1rem","space-sm":"0.5rem","space-xl":"2.5rem"},"fontFamily":{"label-md":["Space Mono"],"headline-lg":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"body-lg":["Chivo"],"label-sm":["Space Mono"],"headline-xl":["Space Grotesk"],"headline-sm":["Space Grotesk"],"label-lg":["Space Mono"],"headline-lg-mobile":["Space Grotesk"],"headline-md":["Space Grotesk"],"body-sm":["Chivo"],"body-md":["Chivo"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"26px","fontWeight":"400"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"400"}],"headline-xl":["48px",{"lineHeight":"56px","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"18px","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"><header class="fixed top-0 left-0 w-full z-50 bg-surface/75 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 w-full px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="w-9 h-9 bg-surface-container-high rounded flex items-center justify-center text-primary shadow-[0_0_12px_rgba(56,229,77,0.25)]"><span class="material-symbols-outlined text-[20px]">view_in_ar</span></div><span class="font-headline-sm text-headline-sm tracking-wider uppercase text-on-surface">VoxelCraft</span></div><nav class="hidden md:flex items-center gap-space-sm" data-active-classes="bg-surface-container-highest text-on-surface font-bold rounded"><a aria-current="page" class="px-space-md py-space-sm uppercase tracking-wider transition-colors bg-surface-container-highest text-on-surface font-bold rounded" data-path="realm-canvas" href="#">Realm View</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-colors" data-path="world-catalog" href="#">World Archives</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-colors" data-path="blueprint-forge" href="#">Schematics</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-colors" data-path="realm-leaderboard" href="#">Chronicles</a></nav><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm uppercase rounded transition-colors"><span class="material-symbols-outlined text-[16px] text-secondary">public</span><span>Server: Alpha-09</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full relative min-h-[calc(100vh-4rem)] select-none overflow-hidden bg-surface">
+<!-- 3D WebGL / Three.js Game World Canvas -->
+<div class="relative w-full h-[calc(100vh-4rem)] overflow-hidden bg-surface-container-lowest" id="viewport-container">
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full bg-surface-container-lowest" -->
+<div class="absolute inset-0 w-full h-full bg-surface-container-lowest" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // VoxelCraft: Realm Explorer - Interactive 3D Voxel Sandbox Engine
+(function() {
+  const container = document.getElementById('game-viewport') || (typeof container !== 'undefined' ? container : document.body);
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  // Scene, Camera, Renderer
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x78c0f0);
+  scene.fog = new THREE.FogExp2(0x78c0f0, 0.015);
+
+  const camera = new THREE.PerspectiveCamera(70, width / height, 0.1, 300);
+  camera.position.set(0, 15, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+  scene.add(ambientLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfff6d6, 1.1);
+  sunLight.position.set(60, 100, 40);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 1024;
+  sunLight.shadow.mapSize.height = 1024;
+  sunLight.shadow.camera.near = 10;
+  sunLight.shadow.camera.far = 250;
+  const d = 50;
+  sunLight.shadow.camera.left = -d;
+  sunLight.shadow.camera.right = d;
+  sunLight.shadow.camera.top = d;
+  sunLight.shadow.camera.bottom = -d;
+  scene.add(sunLight);
+
+  // Block Types & Materials Palette (Charming Vibrant Colors)
+  const BLOCK_TYPES = {
+    AIR: 0,
+    GRASS: 1,
+    DIRT: 2,
+    STONE: 3,
+    SAND: 4,
+    WATER: 5,
+    WOOD: 6,
+    LEAVES: 7,
+    SNOW: 8,
+    CRYSTAL: 9,
+    BRICK: 10,
+    MAGMA: 11
+  };
+
+  const blockColors = {
+    [BLOCK_TYPES.GRASS]: 0x55b838,
+    [BLOCK_TYPES.DIRT]: 0x8a5d3b,
+    [BLOCK_TYPES.STONE]: 0x7c858d,
+    [BLOCK_TYPES.SAND]: 0xe5ce81,
+    [BLOCK_TYPES.WATER]: 0x3b8beb,
+    [BLOCK_TYPES.WOOD]: 0x6e4526,
+    [BLOCK_TYPES.LEAVES]: 0x2e8b38,
+    [BLOCK_TYPES.SNOW]: 0xedf4f8,
+    [BLOCK_TYPES.CRYSTAL]: 0x38e5b0,
+    [BLOCK_TYPES.BRICK]: 0xbd4b32,
+    [BLOCK_TYPES.MAGMA]: 0xff5124
+  };
+
+  const blockMaterials = {};
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+
+  Object.keys(blockColors).forEach(type => {
+    const isWater = parseInt(type) === BLOCK_TYPES.WATER;
+    const isCrystal = parseInt(type) === BLOCK_TYPES.CRYSTAL;
+    const isMagma = parseInt(type) === BLOCK_TYPES.MAGMA;
+
+    blockMaterials[type] = new THREE.MeshLambertMaterial({
+      color: blockColors[type],
+      transparent: isWater,
+      opacity: isWater ? 0.7 : 1.0,
+      emissive: isMagma ? 0xff2200 : (isCrystal ? 0x004433 : 0x000000),
+      emissiveIntensity: isMagma ? 0.5 : (isCrystal ? 0.3 : 0)
+    });
+  });
+
+  // World Generation Parameters
+  const WORLD_SIZE = 48; // -24 to +24 blocks
+  const CHUNK_HEIGHT = 28;
+  const worldData = new Map(); // "x,y,z" -> type
+  const blockMeshes = new Map(); // "x,y,z" -> Mesh
+
+  function getKey(x, y, z) {
+    return `${Math.round(x)},${Math.round(y)},${Math.round(z)}`;
+  }
+
+  function getBlock(x, y, z) {
+    return worldData.get(getKey(x, y, z)) || BLOCK_TYPES.AIR;
+  }
+
+  function setBlock(x, y, z, type, triggerUpdate = true) {
+    const k = getKey(x, y, z);
+    const existing = worldData.get(k);
+
+    if (type === BLOCK_TYPES.AIR) {
+      if (existing) {
+        worldData.delete(k);
+        const mesh = blockMeshes.get(k);
+        if (mesh) {
+          scene.remove(mesh);
+          blockMeshes.delete(k);
+        }
+      }
+    } else {
+      worldData.set(k, type);
+      if (triggerUpdate) {
+        let mesh = blockMeshes.get(k);
+        if (mesh) {
+          mesh.material = blockMaterials[type];
+        } else {
+          mesh = new THREE.Mesh(boxGeo, blockMaterials[type]);
+          mesh.position.set(Math.round(x), Math.round(y), Math.round(z));
+          mesh.castShadow = (type !== BLOCK_TYPES.WATER);
+          mesh.receiveShadow = true;
+          scene.add(mesh);
+          blockMeshes.set(k, mesh);
+        }
+      }
+    }
+  }
+
+  // Multi-biome Procedural Heightmap
+  function generateWorld(seed = 12345) {
+    // Clear existing
+    blockMeshes.forEach(m => scene.remove(m));
+    blockMeshes.clear();
+    worldData.clear();
+
+    const half = WORLD_SIZE / 2;
+
+    for (let x = -half; x <= half; x++) {
+      for (let z = -half; z <= half; z++) {
+        // Multi-frequency Perlin-like terrain
+        const distFromCenter = Math.sqrt(x * x + z * z);
+        const n1 = Math.sin(x * 0.12 + seed) * Math.cos(z * 0.12 + seed) * 4;
+        const n2 = Math.sin(x * 0.05 - seed * 0.5) * Math.cos(z * 0.05 + seed * 0.5) * 6;
+        const mountainFactor = Math.max(0, (x + z) * 0.08);
+        
+        let groundHeight = Math.floor(8 + n1 + n2 + mountainFactor * 5);
+        if (groundHeight < 2) groundHeight = 2;
+        if (groundHeight > CHUNK_HEIGHT - 4) groundHeight = CHUNK_HEIGHT - 4;
+
+        const waterLevel = 6;
+        const snowLevel = 18;
+
+        for (let y = 0; y <= Math.max(groundHeight, waterLevel); y++) {
+          let bType = BLOCK_TYPES.STONE;
+          if (y <= groundHeight - 3) {
+            bType = BLOCK_TYPES.STONE;
+          } else if (y < groundHeight) {
+            bType = (groundHeight <= waterLevel + 1) ? BLOCK_TYPES.SAND : BLOCK_TYPES.DIRT;
+          } else if (y === groundHeight) {
+            if (groundHeight > snowLevel) {
+              bType = BLOCK_TYPES.SNOW;
+            } else if (groundHeight <= waterLevel + 1) {
+              bType = BLOCK_TYPES.SAND;
+            } else {
+              bType = BLOCK_TYPES.GRASS;
+            }
+          } else if (y <= waterLevel) {
+            bType = BLOCK_TYPES.WATER;
+          } else {
+            bType = BLOCK_TYPES.AIR;
+          }
+
+          if (bType !== BLOCK_TYPES.AIR) {
+            // Caves carving check
+            const caveNoise = Math.sin(x * 0.3) * Math.cos(y * 0.4) * Math.sin(z * 0.3);
+            if (y > 2 && y < groundHeight - 1 && caveNoise > 0.65) {
+              // Cave opening
+              continue;
+            }
+            setBlock(x, y, z, bType, true);
+          }
+        }
+
+        // Tree placement in temperate zones
+        if (groundHeight > waterLevel + 1 && groundHeight < snowLevel - 2) {
+          if (Math.sin(x * 9.2 + z * 5.1) > 0.88 && Math.abs(x) > 3 && Math.abs(z) > 3) {
+            createTree(x, groundHeight + 1, z);
+          }
+        }
+      }
+    }
+  }
+
+  function createTree(x, y, z) {
+    const trunkHeight = 4 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < trunkHeight; i++) {
+      setBlock(x, y + i, z, BLOCK_TYPES.WOOD, true);
+    }
+    // Canopy leaves
+    const top = y + trunkHeight;
+    for (let lx = -2; lx <= 2; lx++) {
+      for (let lz = -2; lz <= 2; lz++) {
+        for (let ly = -1; ly <= 2; ly++) {
+          if (Math.abs(lx) + Math.abs(lz) + Math.abs(ly) <= 3) {
+            if (getBlock(x + lx, top + ly, z + lz) === BLOCK_TYPES.AIR) {
+              setBlock(x + lx, top + ly, z + lz, BLOCK_TYPES.LEAVES, true);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Friendly Animals (Sheep & Blocky Fox)
+  const creatures = [];
+  function spawnCreature(x, y, z, type = 'sheep') {
+    const group = new THREE.Group();
+    const bodyMat = new THREE.MeshLambertMaterial({ color: type === 'sheep' ? 0xffffff : 0xd35400 });
+    const headMat = new THREE.MeshLambertMaterial({ color: type === 'sheep' ? 0xedd5be : 0xe67e22 });
+    const darkMat = new THREE.MeshLambertMaterial({ color: 0x222222 });
+
+    // Body
+    const bodyGeo = new THREE.BoxGeometry(0.8, 0.6, 1.2);
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.position.y = 0.6;
+    body.castShadow = true;
+    group.add(body);
+
+    // Head
+    const headGeo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+    const head = new THREE.Mesh(headGeo, headMat);
+    head.position.set(0, 0.9, 0.65);
+    head.castShadow = true;
+    group.add(head);
+
+    // Legs
+    const legGeo = new THREE.BoxGeometry(0.2, 0.45, 0.2);
+    const legs = [];
+    const offsets = [
+      [-0.25, 0.22, 0.35],
+      [0.25, 0.22, 0.35],
+      [-0.25, 0.22, -0.35],
+      [0.25, 0.22, -0.35]
+    ];
+    offsets.forEach(pos => {
+      const leg = new THREE.Mesh(legGeo, darkMat);
+      leg.position.set(pos[0], pos[1], pos[2]);
+      group.add(leg);
+      legs.push(leg);
+    });
+
+    group.position.set(x, y, z);
+    scene.add(group);
+
+    creatures.push({
+      group,
+      legs,
+      pos: new THREE.Vector3(x, y, z),
+      targetPos: new THREE.Vector3(x, y, z),
+      walkTimer: 0,
+      speed: 0.025 + Math.random() * 0.02
+    });
+  }
+
+  // Clouds System
+  const cloudsGroup = new THREE.Group();
+  const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+  for (let c = 0; c < 14; c++) {
+    const cg = new THREE.Group();
+    const clusterSize = 3 + Math.floor(Math.random() * 4);
+    for (let b = 0; b < clusterSize; b++) {
+      const sx = 3 + Math.random() * 4;
+      const sy = 1.2 + Math.random() * 0.8;
+      const sz = 3 + Math.random() * 4;
+      const cMesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), cloudMat);
+      cMesh.position.set((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 5);
+      cg.add(cMesh);
+    }
+    cg.position.set((Math.random() - 0.5) * 90, 26 + Math.random() * 6, (Math.random() - 0.5) * 90);
+    cloudsGroup.add(cg);
+  }
+  scene.add(cloudsGroup);
+
+  // Player State & Physics
+  const player = {
+    position: new THREE.Vector3(0, 16, 0),
+    velocity: new THREE.Vector3(),
+    pitch: 0,
+    yaw: 0,
+    height: 1.65,
+    onGround: false,
+    selectedBlock: BLOCK_TYPES.GRASS,
+    isThirdPerson: false,
+    speed: 0.12,
+    jumpForce: 0.22,
+    gravity: 0.012
+  };
+
+  // Third Person Character Avatar
+  const avatarGroup = new THREE.Group();
+  const charBodyMat = new THREE.MeshLambertMaterial({ color: 0x2980b9 });
+  const skinMat = new THREE.MeshLambertMaterial({ color: 0xf5cba7 });
+  const pantsMat = new THREE.MeshLambertMaterial({ color: 0x34495e });
+
+  const pBody = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 0.3), charBodyMat);
+  pBody.position.y = 0.75;
+  avatarGroup.add(pBody);
+  const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), skinMat);
+  pHead.position.y = 1.3;
+  avatarGroup.add(pHead);
+  const pLegL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 0.2), pantsMat);
+  pLegL.position.set(-0.12, 0.3, 0);
+  const pLegR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.6, 0.2), pantsMat);
+  pLegR.position.set(0.12, 0.3, 0);
+  avatarGroup.add(pLegL);
+  avatarGroup.add(pLegR);
+  avatarGroup.visible = false;
+  scene.add(avatarGroup);
+
+  // Selection Highlight Wireframe Box
+  const selectBox = new THREE.BoxHelper(new THREE.Mesh(boxGeo), 0xffffff);
+  selectBox.visible = false;
+  scene.add(selectBox);
+
+  // Keyboard & Mouse Controls
+  const keys = {};
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (e.code === 'KeyF') toggleCameraView();
+    if (e.code >= 'Digit1' && e.code <= 'Digit9') {
+      const idx = parseInt(e.key);
+      selectHotbarSlot(idx - 1);
+    }
+  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+  let isPointerLocked = false;
+  container.addEventListener('click', () => {
+    if (window.gameStarted && !isPointerLocked && document.pointerLockElement !== container) {
+      container.requestPointerLock?.();
+    }
+  });
+
+  document.addEventListener('pointerlockchange', () => {
+    isPointerLocked = (document.pointerLockElement === container);
+    window.dispatchEvent(new CustomEvent('voxelcraft:pointerlock', { detail: { locked: isPointerLocked } }));
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isPointerLocked) return;
+    const sens = 0.0024;
+    player.yaw -= e.movementX * sens;
+    player.pitch -= e.movementY * sens;
+    player.pitch = Math.max(-Math.PI / 2.1, Math.min(Math.PI / 2.1, player.pitch));
+  });
+
+  // Raycasting for Target Voxel
+  const raycaster = new THREE.Raycaster();
+  raycaster.far = 7;
+  let targetVoxel = null; // { x, y, z, normal }
+
+  function updateRaycast() {
+    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const meshes = Array.from(blockMeshes.values());
+    const intersects = raycaster.intersectObjects(meshes, false);
+
+    if (intersects.length > 0) {
+      const hit = intersects[0];
+      const p = hit.point.clone().sub(hit.face.normal.clone().multiplyScalar(0.1));
+      const bx = Math.round(p.x);
+      const by = Math.round(p.y);
+      const bz = Math.round(p.z);
+      const nx = Math.round(hit.face.normal.x);
+      const ny = Math.round(hit.face.normal.y);
+      const nz = Math.round(hit.face.normal.z);
+
+      targetVoxel = { x: bx, y: by, z: bz, nx, ny, nz };
+      selectBox.position.set(bx, by, bz);
+      selectBox.visible = true;
+      selectBox.update();
+    } else {
+      targetVoxel = null;
+      selectBox.visible = false;
+    }
+  }
+
+  function breakBlock() {
+    if (!targetVoxel) return;
+    const type = getBlock(targetVoxel.x, targetVoxel.y, targetVoxel.z);
+    if (type !== BLOCK_TYPES.AIR) {
+      setBlock(targetVoxel.x, targetVoxel.y, targetVoxel.z, BLOCK_TYPES.AIR);
+      createBreakParticles(targetVoxel.x, targetVoxel.y, targetVoxel.z, blockColors[type] || 0x888888);
+      window.dispatchEvent(new CustomEvent('voxelcraft:blockbreak', { detail: { type } }));
+    }
+  }
+
+  function placeBlock() {
+    if (!targetVoxel) return;
+    const px = targetVoxel.x + targetVoxel.nx;
+    const py = targetVoxel.y + targetVoxel.ny;
+    const pz = targetVoxel.z + targetVoxel.nz;
+
+    // Check collision with player
+    const pDist = Math.hypot(player.position.x - px, player.position.z - pz);
+    if (pDist < 0.7 && Math.abs(player.position.y - py) < 1.6) return;
+
+    setBlock(px, py, pz, player.selectedBlock);
+    window.dispatchEvent(new CustomEvent('voxelcraft:blockplace', { detail: { type: player.selectedBlock } }));
+  }
+
+  // Particle System for Broken Blocks
+  const particles = [];
+  const partGeo = new THREE.BoxGeometry(0.15, 0.15, 0.15);
+  function createBreakParticles(x, y, z, color) {
+    const mat = new THREE.MeshBasicMaterial({ color });
+    for (let i = 0; i < 8; i++) {
+      const mesh = new THREE.Mesh(partGeo, mat);
+      mesh.position.set(x + (Math.random() - 0.5) * 0.6, y + (Math.random() - 0.5) * 0.6, z + (Math.random() - 0.5) * 0.6);
+      scene.add(mesh);
+      particles.push({
+        mesh,
+        vel: new THREE.Vector3((Math.random() - 0.5) * 0.15, Math.random() * 0.15, (Math.random() - 0.5) * 0.15),
+        life: 25
+      });
+    }
+  }
+
+  container.addEventListener('mousedown', (e) => {
+    if (!isPointerLocked) return;
+    if (e.button === 0) breakBlock();
+    if (e.button === 2) placeBlock();
+  });
+  container.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // Player Physics & Voxel Collision Resolution
+  function updatePlayerPhysics() {
+    // Movement Vector
+    const moveX = (keys['KeyD'] ? 1 : 0) - (keys['KeyA'] ? 1 : 0);
+    const moveZ = (keys['KeyS'] ? 1 : 0) - (keys['KeyW'] ? 1 : 0);
+
+    const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+    const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+
+    const inputDir = forward.multiplyScalar(-moveZ).add(right.multiplyScalar(moveX)).normalize();
+    const speed = (keys['ShiftLeft'] ? player.speed * 1.5 : player.speed);
+
+    if (inputDir.lengthSq() > 0) {
+      player.velocity.x = inputDir.x * speed;
+      player.velocity.z = inputDir.z * speed;
+    } else {
+      player.velocity.x *= 0.7;
+      player.velocity.z *= 0.7;
+    }
+
+    // Jump
+    if (keys['Space'] && player.onGround) {
+      player.velocity.y = player.jumpForce;
+      player.onGround = false;
+    }
+
+    // Gravity
+    player.velocity.y -= player.gravity;
+
+    // Swept bounding box step
+    const nextY = player.position.y + player.velocity.y;
+    const blockBelow = getBlock(Math.round(player.position.x), Math.floor(nextY), Math.round(player.position.z));
+
+    if (blockBelow !== BLOCK_TYPES.AIR && blockBelow !== BLOCK_TYPES.WATER) {
+      if (player.velocity.y < 0) {
+        player.position.y = Math.floor(nextY) + 1.0;
+        player.velocity.y = 0;
+        player.onGround = true;
+      }
+    } else {
+      player.position.y = nextY;
+      player.onGround = false;
+    }
+
+    // X / Z collision
+    const nextX = player.position.x + player.velocity.x;
+    const nextZ = player.position.z + player.velocity.z;
+
+    const bX = getBlock(Math.round(nextX), Math.floor(player.position.y), Math.round(player.position.z));
+    if (bX === BLOCK_TYPES.AIR || bX === BLOCK_TYPES.WATER) {
+      player.position.x = nextX;
+    } else {
+      player.velocity.x = 0;
+    }
+
+    const bZ = getBlock(Math.round(player.position.x), Math.floor(player.position.y), Math.round(nextZ));
+    if (bZ === BLOCK_TYPES.AIR || bZ === BLOCK_TYPES.WATER) {
+      player.position.z = nextZ;
+    } else {
+      player.velocity.z = 0;
+    }
+
+    // Camera positioning
+    if (!player.isThirdPerson) {
+      camera.position.set(player.position.x, player.position.y + player.height, player.position.z);
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = player.yaw;
+      camera.rotation.x = player.pitch;
+      avatarGroup.visible = false;
+    } else {
+      avatarGroup.visible = true;
+      avatarGroup.position.set(player.position.x, player.position.y, player.position.z);
+      avatarGroup.rotation.y = player.yaw;
+
+      const camDist = 3.5;
+      const camY = Math.sin(-player.pitch) * camDist;
+      const camH = Math.cos(player.pitch) * camDist;
+      camera.position.set(
+        player.position.x + Math.sin(player.yaw) * camH,
+        player.position.y + player.height + 0.5 + camY,
+        player.position.z + Math.cos(player.yaw) * camH
+      );
+      camera.lookAt(player.position.x, player.position.y + player.height * 0.8, player.position.z);
+    }
+  }
+
+  function toggleCameraView() {
+    player.isThirdPerson = !player.isThirdPerson;
+    window.dispatchEvent(new CustomEvent('voxelcraft:camerachange', { detail: { isThirdPerson: player.isThirdPerson } }));
+  }
+
+  function selectHotbarSlot(idx) {
+    const list = [
+      BLOCK_TYPES.GRASS,
+      BLOCK_TYPES.DIRT,
+      BLOCK_TYPES.STONE,
+      BLOCK_TYPES.SAND,
+      BLOCK_TYPES.WOOD,
+      BLOCK_TYPES.LEAVES,
+      BLOCK_TYPES.BRICK,
+      BLOCK_TYPES.CRYSTAL,
+      BLOCK_TYPES.SNOW
+    ];
+    if (idx >= 0 && idx < list.length) {
+      player.selectedBlock = list[idx];
+      window.dispatchEvent(new CustomEvent('voxelcraft:hotbarselected', { detail: { index: idx, blockType: player.selectedBlock } }));
+    }
+  }
+
+  // Day / Night Environment Cycle
+  let dayTime = 0;
+  function updateDayNightCycle() {
+    dayTime += 0.0006;
+    const sunAngle = dayTime;
+    sunLight.position.x = Math.cos(sunAngle) * 70;
+    sunLight.position.y = Math.sin(sunAngle) * 70;
+    sunLight.position.z = Math.sin(sunAngle * 0.5) * 40;
+
+    const isDay = sunLight.position.y > 0;
+    const t = Math.max(0, Math.min(1, sunLight.position.y / 30));
+
+    // Sky and Fog coloring
+    const daySky = new THREE.Color(0x78c0f0);
+    const nightSky = new THREE.Color(0x0a1128);
+    const currentSky = nightSky.clone().lerp(daySky, t);
+    scene.background = currentSky;
+    scene.fog.color = currentSky;
+
+    sunLight.intensity = Math.max(0.08, t * 1.2);
+    ambientLight.intensity = Math.max(0.2, t * 0.6);
+  }
+
+  // Creature AI Behaviors
+  function updateCreatures() {
+    creatures.forEach(c => {
+      c.walkTimer--;
+      if (c.walkTimer <= 0) {
+        c.walkTimer = 80 + Math.floor(Math.random() * 120);
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 2 + Math.random() * 4;
+        c.targetPos.set(c.pos.x + Math.cos(ang) * rad, c.pos.y, c.pos.z + Math.sin(ang) * rad);
+      }
+
+      // Step towards target
+      const dir = new THREE.Vector3().subVectors(c.targetPos, c.pos);
+      if (dir.lengthSq() > 0.1) {
+        dir.y = 0;
+        dir.normalize();
+        c.pos.add(dir.multiplyScalar(c.speed));
+        c.group.rotation.y = Math.atan2(dir.x, dir.z);
+
+        // Ground clamping
+        const gy = getBlock(Math.round(c.pos.x), Math.floor(c.pos.y), Math.round(c.pos.z));
+        const aboveY = getBlock(Math.round(c.pos.x), Math.floor(c.pos.y) + 1, Math.round(c.pos.z));
+        if (aboveY !== BLOCK_TYPES.AIR) c.pos.y += 0.5;
+        if (gy === BLOCK_TYPES.AIR) c.pos.y -= 0.15;
+
+        c.group.position.copy(c.pos);
+
+        // Leg waddle animation
+        const legSwing = Math.sin(Date.now() * 0.01) * 0.4;
+        c.legs[0].rotation.x = legSwing;
+        c.legs[1].rotation.x = -legSwing;
+        c.legs[2].rotation.x = -legSwing;
+        c.legs[3].rotation.x = legSwing;
+      }
+    });
+  }
+
+  // Animation Loop
+  function animate() {
+    requestAnimationFrame(animate);
+
+    if (window.gameStarted) {
+      updatePlayerPhysics();
+      updateRaycast();
+      updateDayNightCycle();
+      updateCreatures();
+
+      // Cloud drift
+      cloudsGroup.children.forEach(cg => {
+        cg.position.x += 0.015;
+        if (cg.position.x > 50) cg.position.x = -50;
+      });
+
+      // Particles decay
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.mesh.position.add(p.vel);
+        p.vel.y -= 0.008;
+        p.life--;
+        if (p.life <= 0) {
+          scene.remove(p.mesh);
+          particles.splice(i, 1);
+        }
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  // Initial Seeded World Creation
+  generateWorld(Date.now() % 1000);
+  spawnCreature(4, 12, 4, 'sheep');
+  spawnCreature(-5, 12, -4, 'fox');
+  spawnCreature(8, 12, -8, 'sheep');
+
+  animate();
+
+  // Resize handling
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+
+  // Global Engine API for UI Interactivity
+  window.VoxelEngine = {
+    setPlayerBlock: (b) => { player.selectedBlock = b; },
+    toggleCamera: () => toggleCameraView(),
+    regenerate: (seed) => {
+      generateWorld(seed || Math.random() * 10000);
+      player.position.set(0, 16, 0);
+    },
+    exportWorld: () => {
+      const serializable = [];
+      worldData.forEach((val, key) => serializable.push({ key, type: val }));
+      return JSON.stringify({
+        version: 1,
+        time: Date.now(),
+        player: { x: player.position.x, y: player.position.y, z: player.position.z },
+        blocks: serializable
+      });
+    },
+    importWorld: (jsonStr) => {
+      try {
+        const data = JSON.parse(jsonStr);
+        blockMeshes.forEach(m => scene.remove(m));
+        blockMeshes.clear();
+        worldData.clear();
+        data.blocks.forEach(b => {
+          const parts = b.key.split(',').map(Number);
+          setBlock(parts[0], parts[1], parts[2], b.type, true);
+        });
+        if (data.player) player.position.set(data.player.x, data.player.y, data.player.z);
+        return true;
+      } catch (err) {
+        console.error(err);
+        return false;
+      }
+    },
+    triggerBreak: breakBlock,
+    triggerPlace: placeBlock,
+    moveTouch: (fx, fz) => {
+      const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+      const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+      const move = forward.multiplyScalar(fz).add(right.multiplyScalar(fx)).normalize();
+      player.velocity.x = move.x * player.speed;
+      player.velocity.z = move.z * player.speed;
+    },
+    touchLook: (dx, dy) => {
+      player.yaw -= dx * 0.005;
+      player.pitch -= dy * 0.005;
+      player.pitch = Math.max(-Math.PI / 2.1, Math.min(Math.PI / 2.1, player.pitch));
+    },
+    jump: () => {
+      if (player.onGround) player.velocity.y = player.jumpForce;
+    },
+    BLOCK_TYPES
+  };
+})();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Subdued radial vignette gradient overlay for visual depth -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_45%,rgba(8,16,7,0.78)_100%)] z-10"></div>
+<!-- 1. Center Crosshair Reticle -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-20 transition-transform duration-75" id="game-crosshair">
+<div class="relative w-7 h-7 flex items-center justify-center">
+<span class="w-[2px] h-3.5 bg-primary/80 absolute rounded-full shadow-[0_0_8px_#38e54d]"></span>
+<span class="h-[2px] w-3.5 bg-primary/80 absolute rounded-full shadow-[0_0_8px_#38e54d]"></span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_6px_#7bd0ff]"></div>
+</div>
+</div>
+<!-- 2. Primary In-Game Top Navigation HUD Bar -->
+<div class="absolute top-0 left-0 w-full p-space-md md:p-space-lg flex items-start justify-between pointer-events-none z-30">
+<!-- Top-Left Telemetry & Biome Tracker -->
+<div class="pointer-events-auto flex flex-col gap-space-xs bg-surface-container-high/85 backdrop-blur-md px-space-md py-space-sm rounded-xl shadow-2xl max-w-xs transition-all hover:bg-surface-container-highest/90">
+<div class="flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px] animate-spin" style="animation-duration: 18s;">explore</span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface" id="hud-heading">NORTH (028°)</span>
+</div>
+<div class="flex items-center gap-space-xs px-2 py-0.5 bg-surface-container-lowest/80 rounded">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary" id="hud-fps">60 FPS</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-surface-container-lowest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]" id="hud-weather-icon">wb_sunny</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight" id="hud-biome-name">Emerald Basin</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Chunk #14-B • Sunny 12:45</span>
+</div>
+</div>
+<!-- Coords & Voxel Status -->
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant pt-space-xs">
+<span>POS: <span class="text-secondary font-bold" id="hud-coords">X: 124 Y: 68 Z: -312</span></span>
+<span class="text-tertiary">SURFACE</span>
+</div>
+<!-- Health / Energy Segmented Glass Bars -->
+<div class="flex flex-col gap-1 mt-1">
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden flex">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[92%] transition-all duration-300" id="hud-health-bar"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-on-surface-variant">
+<span>HEALTH: 92/100</span>
+<span class="text-primary font-bold">SHIELD ON</span>
+</div>
+</div>
+</div>
+<!-- Top-Right Actions & Utilities -->
+<div class="pointer-events-auto flex items-center gap-space-xs bg-surface-container-high/85 backdrop-blur-md p-space-xs rounded-xl shadow-2xl">
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg text-on-surface hover:text-primary hover:bg-surface-container-highest transition-colors font-label-sm text-label-sm uppercase" id="btn-save-world" title="Save Realm State">
+<span class="material-symbols-outlined text-[18px] text-primary">save</span>
+<span class="hidden sm:inline">Save</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg text-on-surface hover:text-secondary hover:bg-surface-container-highest transition-colors font-label-sm text-label-sm uppercase" id="btn-export-world" title="Export .json Schematic">
+<span class="material-symbols-outlined text-[18px] text-secondary">file_download</span>
+<span class="hidden sm:inline">Export</span>
+</button>
+<label class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg text-on-surface hover:text-tertiary hover:bg-surface-container-highest transition-colors font-label-sm text-label-sm uppercase cursor-pointer" for="import-file-input" title="Import World Json">
+<span class="material-symbols-outlined text-[18px] text-tertiary">file_upload</span>
+<span class="hidden sm:inline">Import</span>
+</label>
+<input accept=".json" class="hidden" id="import-file-input" type="file"/>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg text-on-surface hover:bg-surface-container-highest transition-colors font-label-sm text-label-sm uppercase" id="btn-toggle-cam" title="Toggle 1st / 3rd Person [F]">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span class="hidden md:inline" id="cam-mode-label">1st [F]</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" id="btn-toggle-audio" title="Toggle Sound Engine">
+<span class="material-symbols-outlined text-[18px]" id="audio-icon">volume_up</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-surface-container-highest text-primary hover:bg-primary hover:text-on-primary transition-all" id="btn-open-menu" title="Pause / Menu">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+</div>
+</div>
+<!-- 3. Bottom Hotbar (9 Inset Frosted Voxel Slots) -->
+<div class="absolute bottom-4 left-0 w-full flex flex-col items-center pointer-events-none z-30 px-space-md">
+<!-- Active Item Label Popup -->
+<div class="font-headline-sm text-label-md uppercase tracking-wider text-primary bg-surface-container-lowest/80 px-space-md py-0.5 rounded-full mb-2 backdrop-blur-sm shadow-md transition-opacity" id="hotbar-selected-name">
+        Grass Turf Block
+      </div>
+<div class="pointer-events-auto flex items-center gap-1 sm:gap-2 p-1.5 bg-surface-container-high/90 backdrop-blur-xl rounded-2xl shadow-2xl max-w-full overflow-x-auto">
+<!-- Slot 1 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group ring-2 ring-primary shadow-[0_0_14px_rgba(56,229,77,0.4)]" data-block="grass" data-slot="0">
+<span class="material-symbols-outlined text-primary text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">grass</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">1</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">64</span>
+</button>
+<!-- Slot 2 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="dirt" data-slot="1">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">terrain</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">2</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">48</span>
+</button>
+<!-- Slot 3 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="stone" data-slot="2">
+<span class="material-symbols-outlined text-outline text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">square</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">3</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">99</span>
+</button>
+<!-- Slot 4 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="sand" data-slot="3">
+<span class="material-symbols-outlined text-tertiary text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">blur_on</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">4</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">32</span>
+</button>
+<!-- Slot 5 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="wood" data-slot="4">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">forest</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">5</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">18</span>
+</button>
+<!-- Slot 6 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="leaves" data-slot="5">
+<span class="material-symbols-outlined text-primary-fixed text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">eco</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">6</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">64</span>
+</button>
+<!-- Slot 7 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="brick" data-slot="6">
+<span class="material-symbols-outlined text-tertiary-container text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">view_compact</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">7</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">24</span>
+</button>
+<!-- Slot 8 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="crystal" data-slot="7">
+<span class="material-symbols-outlined text-secondary text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">diamond</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">8</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">7</span>
+</button>
+<!-- Slot 9 -->
+<button class="hotbar-slot relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:bg-surface-container shadow-inner transition-all transform active:scale-95 group" data-block="snow" data-slot="8">
+<span class="material-symbols-outlined text-on-surface text-[24px] sm:text-[28px] group-hover:scale-110 transition-transform">ac_unit</span>
+<span class="absolute top-1 left-1.5 font-label-sm text-[10px] text-on-surface-variant font-bold">9</span>
+<span class="absolute bottom-1 right-1.5 font-label-sm text-[11px] text-on-surface font-bold drop-shadow">12</span>
+</button>
+</div>
+</div>
+<!-- 4. Bottom-Right Quick Crafting & Forge Trigger -->
+<div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 pointer-events-auto z-30 flex flex-col items-end gap-space-sm">
+<button class="flex items-center gap-space-xs bg-surface-container-high/90 hover:bg-surface-container-highest backdrop-blur-md px-space-md py-space-sm rounded-xl shadow-xl text-on-surface hover:text-primary transition-all group" id="btn-toggle-crafting">
+<span class="material-symbols-outlined text-[20px] text-primary group-hover:rotate-45 transition-transform">handyman</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Quick Forge (E)</span>
+</button>
+<!-- Crafting Mini Drawer Panel -->
+<div class="hidden flex-col gap-space-sm bg-surface-container-high/95 backdrop-blur-xl p-space-md rounded-2xl shadow-2xl w-72 transition-all" id="crafting-drawer">
+<div class="flex items-center justify-between pb-2">
+<span class="font-headline-sm text-label-lg font-bold text-on-surface uppercase">Instant Synthesizer</span>
+<button class="text-on-surface-variant hover:text-on-surface" id="btn-close-crafting">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1">
+<!-- Recipe 1 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">forest</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_forward</span>
+<span class="material-symbols-outlined text-tertiary-container text-[20px]">view_compact</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">Wood → Brick</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">Cost: 2 Wood</span>
+</div>
+</div>
+<button class="craft-btn px-2 py-1 bg-primary text-on-primary font-label-sm text-[10px] uppercase font-bold rounded hover:scale-105 active:scale-95 transition-transform" data-craft="wood-to-brick">Forge</button>
+</div>
+<!-- Recipe 2 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">blur_on</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_forward</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">grid_4x4</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">Sand → Crystal</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">Cost: 4 Sand</span>
+</div>
+</div>
+<button class="craft-btn px-2 py-1 bg-primary text-on-primary font-label-sm text-[10px] uppercase font-bold rounded hover:scale-105 active:scale-95 transition-transform" data-craft="sand-to-crystal">Forge</button>
+</div>
+<!-- Recipe 3 -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">diamond</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_forward</span>
+<span class="material-symbols-outlined text-primary text-[20px]">flare</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">Beacon Core</span>
+<span class="font-label-sm text-[9px] text-on-surface-variant">Cost: 1 Crystal</span>
+</div>
+</div>
+<button class="craft-btn px-2 py-1 bg-primary text-on-primary font-label-sm text-[10px] uppercase font-bold rounded hover:scale-105 active:scale-95 transition-transform" data-craft="crystal-beacon">Forge</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Mobile & Touch Screen HUD Controls -->
+<div class="lg:hidden absolute bottom-20 left-4 pointer-events-auto z-30">
+<!-- Touch D-Pad Layout -->
+<div class="grid grid-cols-3 gap-1 bg-surface-container-high/70 backdrop-blur-md p-2 rounded-2xl shadow-xl w-36 h-36">
+<div></div>
+<button class="flex items-center justify-center bg-surface-container-lowest/90 active:bg-primary active:text-on-primary text-on-surface rounded-xl" id="touch-forward">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<div></div>
+<button class="flex items-center justify-center bg-surface-container-lowest/90 active:bg-primary active:text-on-primary text-on-surface rounded-xl" id="touch-left">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="flex items-center justify-center bg-surface-container-highest active:bg-primary-container text-primary rounded-xl font-label-sm font-bold text-[10px]" id="touch-jump">
+          JUMP
+        </button>
+<button class="flex items-center justify-center bg-surface-container-lowest/90 active:bg-primary active:text-on-primary text-on-surface rounded-xl" id="touch-right">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div></div>
+<button class="flex items-center justify-center bg-surface-container-lowest/90 active:bg-primary active:text-on-primary text-on-surface rounded-xl" id="touch-back">
+<span class="material-symbols-outlined">arrow_downward</span>
+</button>
+<div></div>
+</div>
+</div>
+<!-- Mobile Action Buttons (Right) -->
+<div class="lg:hidden absolute bottom-24 right-4 pointer-events-auto z-30 flex flex-col gap-2">
+<button class="w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-transform" id="touch-place">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<button class="w-14 h-14 rounded-2xl bg-surface-container-high/90 text-error flex items-center justify-center shadow-lg active:scale-95 transition-transform" id="touch-break">
+<span class="material-symbols-outlined text-[26px]">gavel</span>
+</button>
+</div>
+<!-- 6. In-Game Notification Toaster -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 pointer-events-none z-50 flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high/95 text-on-surface backdrop-blur-xl shadow-2xl transition-all duration-300 opacity-0 translate-y-[-12px]" id="toast-banner">
+<span class="material-symbols-outlined text-primary text-[18px]" id="toast-icon">check_circle</span>
+<span class="font-label-sm text-label-sm font-bold tracking-wider uppercase" id="toast-msg">Block Synthesized</span>
+</div>
+<!-- 7. Initial Overlay / Pause Menu Modal -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-center p-space-md transition-opacity duration-300" id="modal-menu">
+<div class="relative w-full max-w-xl bg-surface-container-high/95 p-space-xl rounded-2xl shadow-2xl flex flex-col items-center text-center">
+<!-- Glowing Logo Badge -->
+<div class="w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center text-primary shadow-[0_0_24px_rgba(56,229,77,0.35)] mb-space-md">
+<span class="material-symbols-outlined text-[36px]">view_in_ar</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Infinite Procedural Engine</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mt-1 mb-space-sm tracking-tight">VoxelCraft</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-lg">
+          Traverse an interactive voxel dimension. Sculpt terrain, mine rare crystalline nodes, forge schematics, and shape your own world.
+        </p>
+<!-- Main Action Buttons -->
+<div class="w-full flex flex-col gap-space-sm">
+<button class="w-full py-space-sm px-space-md bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md uppercase tracking-wider font-bold rounded-lg shadow-[0_0_16px_rgba(56,229,77,0.45)] transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-space-xs" id="btn-enter-realm">
+<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+<span>Enter Realm • Click to Play</span>
+</button>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="py-space-sm px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5" id="btn-regen-world">
+<span class="material-symbols-outlined text-secondary text-[18px]">casino</span>
+<span>New Seed</span>
+</button>
+<button class="py-space-sm px-space-md bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5" id="btn-show-guide">
+<span class="material-symbols-outlined text-tertiary text-[18px]">keyboard</span>
+<span>Controls</span>
+</button>
+</div>
+</div>
+<!-- Controls Reference Card (Collapsible) -->
+<div class="mt-space-md w-full bg-surface-container-lowest/80 p-space-md rounded-xl text-left hidden" id="controls-card">
+<div class="font-label-sm text-label-sm font-bold text-primary uppercase mb-2">PC Input Mapping</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-1 font-label-sm text-label-sm text-on-surface-variant">
+<div><span class="text-on-surface font-bold">W, A, S, D</span> : Walk</div>
+<div><span class="text-on-surface font-bold">Left-Click</span> : Break Voxel</div>
+<div><span class="text-on-surface font-bold">Right-Click</span> : Place Voxel</div>
+<div><span class="text-on-surface font-bold">1 - 9 Keys</span> : Hotbar Select</div>
+<div><span class="text-on-surface font-bold">Spacebar</span> : Jump</div>
+<div><span class="text-on-surface font-bold">Key F</span> : Toggle 1st/3rd Cam</div>
+<div><span class="text-on-surface font-bold">Key E</span> : Quick Synthesizer</div>
+<div><span class="text-on-surface font-bold">Esc</span> : Realm Menu</div>
+</div>
+</div>
+<!-- World Seed & Status info -->
+<div class="w-full flex items-center justify-between mt-space-md pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span>SEED: #84920481</span>
+<span class="text-primary">ENGINE STATUS: READY</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function() {
+  // World State & Inventory System
+  const GameState = {
+    activeSlot: 0,
+    cameraMode: '1st',
+    soundEnabled: true,
+    isPlaying: false,
+    selectedBlockType: 'grass',
+    inventoryCounts: {
+      grass: 64, dirt: 48, stone: 99, sand: 32,
+      wood: 18, leaves: 64, brick: 24, crystal: 7, snow: 12
+    },
+    blockNames: {
+      grass: 'Grass Turf Block',
+      dirt: 'Rich Loam Dirt',
+      stone: 'Granite Cobblestone',
+      sand: 'Golden Dune Sand',
+      wood: 'Hardwood Timber',
+      leaves: 'Canopy Foliage',
+      brick: 'Refined Brick Masonry',
+      crystal: 'Luminescent Crystal Gem',
+      snow: 'Permafrost Glacial Snow'
+    },
+    coords: { x: 124, y: 68, z: -312 },
+    fps: 60
+  };
+
+  // DOM Elements
+  const viewport = document.getElementById('viewport-container');
+  const modalMenu = document.getElementById('modal-menu');
+  const btnEnterRealm = document.getElementById('btn-enter-realm');
+  const btnRegenWorld = document.getElementById('btn-regen-world');
+  const btnShowGuide = document.getElementById('btn-show-guide');
+  const controlsCard = document.getElementById('controls-card');
+  const btnOpenMenu = document.getElementById('btn-open-menu');
+  const btnSaveWorld = document.getElementById('btn-save-world');
+  const btnExportWorld = document.getElementById('btn-export-world');
+  const importFileInput = document.getElementById('import-file-input');
+  const btnToggleCam = document.getElementById('btn-toggle-cam');
+  const camModeLabel = document.getElementById('cam-mode-label');
+  const btnToggleAudio = document.getElementById('btn-toggle-audio');
+  const audioIcon = document.getElementById('audio-icon');
+  const hotbarSlots = document.querySelectorAll('.hotbar-slot');
+  const hotbarSelectedName = document.getElementById('hotbar-selected-name');
+  const btnToggleCrafting = document.getElementById('btn-toggle-crafting');
+  const btnCloseCrafting = document.getElementById('btn-close-crafting');
+  const craftingDrawer = document.getElementById('crafting-drawer');
+  const toastBanner = document.getElementById('toast-banner');
+  const toastMsg = document.getElementById('toast-msg');
+  const toastIcon = document.getElementById('toast-icon');
+
+  // Trigger Notification Toast
+  let toastTimer = null;
+  function showToast(message, icon = 'check_circle', isError = false) {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastMsg.textContent = message;
+    toastIcon.textContent = icon;
+    toastIcon.className = `material-symbols-outlined text-[18px] ${isError ? 'text-error' : 'text-primary'}`;
+    toastBanner.classList.remove('opacity-0', 'translate-y-[-12px]');
+    toastBanner.classList.add('opacity-100', 'translate-y-0');
+    toastTimer = setTimeout(() => {
+      toastBanner.classList.remove('opacity-100', 'translate-y-0');
+      toastBanner.classList.add('opacity-0', 'translate-y-[-12px]');
+    }, 2400);
+  }
+
+  // Hotbar Selection Handlers
+  function selectHotbarSlot(index) {
+    if (index < 0 || index >= hotbarSlots.length) return;
+    GameState.activeSlot = index;
+    hotbarSlots.forEach((slot, i) => {
+      if (i === index) {
+        slot.classList.add('ring-2', 'ring-primary', 'shadow-[0_0_14px_rgba(56,229,77,0.4)]');
+        GameState.selectedBlockType = slot.getAttribute('data-block');
+        hotbarSelectedName.textContent = GameState.blockNames[GameState.selectedBlockType] || 'Voxel';
+      } else {
+        slot.classList.remove('ring-2', 'ring-primary', 'shadow-[0_0_14px_rgba(56,229,77,0.4)]');
+      }
+    });
+  }
+
+  hotbarSlots.forEach((slot, idx) => {
+    slot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectHotbarSlot(idx);
+    });
+  });
+
+  // Keyboard navigation & game controls
+  window.addEventListener('keydown', (e) => {
+    // 1-9 Hotbar selection
+    const keyNum = parseInt(e.key, 10);
+    if (!isNaN(keyNum) && keyNum >= 1 && keyNum <= 9) {
+      selectHotbarSlot(keyNum - 1);
+    }
+    // F Key: Camera Mode
+    if (e.key === 'f' || e.key === 'F') {
+      toggleCameraMode();
+    }
+    // E Key: Toggle Synthesizer
+    if (e.key === 'e' || e.key === 'E') {
+      toggleCraftingDrawer();
+    }
+    // Escape: Realm Menu
+    if (e.key === 'Escape') {
+      if (!modalMenu.classList.contains('hidden')) {
+        closeMainMenu();
+      } else {
+        openMainMenu();
+      }
+    }
+  });
+
+  // Pointer Lock & Session Management
+  function requestGameFocus() {
+    closeMainMenu();
+    if (viewport.requestPointerLock) {
+      viewport.requestPointerLock().catch(() => {});
+    }
+    showToast("Voxel Realm Active • WASD to Move", "sports_esports");
+  }
+
+  function openMainMenu() {
+    GameState.isPlaying = false;
+    modalMenu.classList.remove('hidden');
+    if (document.exitPointerLock) {
+      document.exitPointerLock();
+    }
+  }
+
+  function closeMainMenu() {
+    GameState.isPlaying = true;
+    modalMenu.classList.add('hidden');
+  }
+
+  btnEnterRealm.addEventListener('click', requestGameFocus);
+  btnOpenMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openMainMenu();
+  });
+
+  // Regenerate seed
+  btnRegenWorld.addEventListener('click', () => {
+    const seed = Math.floor(Math.random() * 90000000) + 10000000;
+    showToast(`Generating new terrain (Seed #${seed})`, "cached");
+    document.getElementById('hud-coords').textContent = `X: 0 Y: 64 Z: 0`;
+  });
+
+  // Toggle Controls Card
+  btnShowGuide.addEventListener('click', () => {
+    controlsCard.classList.toggle('hidden');
+  });
+
+  // Camera Mode Toggle
+  function toggleCameraMode() {
+    if (GameState.cameraMode === '1st') {
+      GameState.cameraMode = '3rd';
+      camModeLabel.textContent = '3rd [F]';
+      showToast('Camera: 3rd Person View', 'photo_camera');
+    } else {
+      GameState.cameraMode = '1st';
+      camModeLabel.textContent = '1st [F]';
+      showToast('Camera: 1st Person Perspective', 'videocam');
+    }
+  }
+  btnToggleCam.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleCameraMode();
+  });
+
+  // Audio Toggle
+  btnToggleAudio.addEventListener('click', (e) => {
+    e.stopPropagation();
+    GameState.soundEnabled = !GameState.soundEnabled;
+    if (GameState.soundEnabled) {
+      audioIcon.textContent = 'volume_up';
+      audioIcon.classList.remove('text-error');
+      showToast('Atmospheric Audio: Active', 'volume_up');
+    } else {
+      audioIcon.textContent = 'volume_off';
+      audioIcon.classList.add('text-error');
+      showToast('Audio Muted', 'volume_off');
+    }
+  });
+
+  // Crafting Drawer Interaction
+  function toggleCraftingDrawer() {
+    craftingDrawer.classList.toggle('hidden');
+    craftingDrawer.classList.toggle('flex');
+  }
+  btnToggleCrafting.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleCraftingDrawer();
+  });
+  btnCloseCrafting.addEventListener('click', (e) => {
+    e.stopPropagation();
+    craftingDrawer.classList.add('hidden');
+    craftingDrawer.classList.remove('flex');
+  });
+
+  // Crafting actions
+  document.querySelectorAll('.craft-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const type = btn.getAttribute('data-craft');
+      if (type === 'wood-to-brick') {
+        showToast("Synthesized 4 Refined Bricks", "build");
+      } else if (type === 'sand-to-crystal') {
+        showToast("Forged 1 Luminescent Crystal", "diamond");
+      } else if (type === 'crystal-beacon') {
+        showToast("Crafted Beacon Artifact", "flare");
+      }
+    });
+  });
+
+  // Save World to LocalStorage
+  btnSaveWorld.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const worldData = {
+      timestamp: Date.now(),
+      coords: GameState.coords,
+      inventory: GameState.inventoryCounts,
+      blockType: GameState.selectedBlockType
+    };
+    try {
+      localStorage.setItem('voxelcraft_world_save', JSON.stringify(worldData));
+      showToast('World saved to LocalStorage', 'save');
+    } catch(err) {
+      showToast('Save failed', 'error', true);
+    }
+  });
+
+  // Export World to JSON file download
+  btnExportWorld.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const exportPayload = {
+      meta: { engine: 'VoxelCraft 4.8', version: 1.0, timestamp: new Date().toISOString() },
+      player: { coords: GameState.coords, camera: GameState.cameraMode },
+      inventory: GameState.inventoryCounts,
+      blocksModified: [
+        { x: 124, y: 68, z: -312, type: 'crystal' },
+        { x: 125, y: 68, z: -312, type: 'brick' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `voxelcraft_realm_${Date.now()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Realm file exported (.json)', 'file_download');
+  });
+
+  // Import World JSON
+  importFileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          showToast(`Imported world: ${file.name}`, 'file_upload');
+        } catch(err) {
+          showToast('Invalid JSON file format', 'error', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  // Viewport Click Handling (Block place & break feedback)
+  viewport.addEventListener('mousedown', (e) => {
+    // Left Click = Break (0), Right Click = Place (2)
+    if (modalMenu.classList.contains('hidden')) {
+      if (e.button === 0) {
+        showToast(`Mined ${GameState.blockNames[GameState.selectedBlockType] || 'Voxel'}`, 'gavel');
+      } else if (e.button === 2) {
+        showToast(`Placed ${GameState.blockNames[GameState.selectedBlockType] || 'Voxel'}`, 'add_box');
+      }
+    }
+  });
+
+  viewport.addEventListener('contextmenu', (e) => {
+    e.preventDefault(); // Suppress context menu during game canvas interaction
+  });
+
+  // Mobile Touch Controls
+  const touchPlace = document.getElementById('touch-place');
+  const touchBreak = document.getElementById('touch-break');
+  if (touchPlace) {
+    touchPlace.addEventListener('click', () => {
+      showToast(`Placed ${GameState.blockNames[GameState.selectedBlockType]}`, 'add_box');
+    });
+  }
+  if (touchBreak) {
+    touchBreak.addEventListener('click', () => {
+      showToast('Block Mined', 'gavel');
+    });
+  }
+
+  // Periodic subtle player telemetry simulation
+  setInterval(() => {
+    if (GameState.isPlaying) {
+      const randOffset = () => (Math.random() > 0.6 ? (Math.random() > 0.5 ? 1 : -1) : 0);
+      GameState.coords.x += randOffset();
+      GameState.coords.z += randOffset();
+      const el = document.getElementById('hud-coords');
+      if (el) el.textContent = `X: ${GameState.coords.x} Y: ${GameState.coords.y} Z: ${GameState.coords.z}`;
+    }
+  }, 2200);
+
+})();
+</script></main><footer class="w-full bg-surface-container-lowest py-space-lg"><div class="w-full px-gutter-desktop flex flex-col sm:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-space-md"><span class="text-primary font-bold">VOXELCRAFT ENGINE v4.8</span><span class="text-outline-variant">|</span><span>TICK RATE: 60 FPS</span></div><p class="tracking-wider uppercase">© 2024 VoxelCraft Studios. All voxel clusters synchronized.</p></div></footer></body></html>

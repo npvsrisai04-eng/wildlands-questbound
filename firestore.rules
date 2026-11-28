@@ -1,0 +1,266 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(listVal, maxLen) {
+      return listVal is list
+        && listVal.size() <= maxLen
+        && (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'photoURL',
+          'level',
+          'xp',
+          'coins',
+          'skillPoints',
+          'activeCharacterId',
+          'unlockedCharacters',
+          'unlockedSkills',
+          'discoveredLocations',
+          'ownedGear',
+          'equippedGearId',
+          'inventory',
+          'missionStates',
+          'stats',
+          'activeSeed',
+          'worldDeltas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoURL',
+          'level',
+          'xp',
+          'coins',
+          'skillPoints',
+          'activeCharacterId',
+          'unlockedCharacters',
+          'unlockedSkills',
+          'discoveredLocations',
+          'ownedGear',
+          'equippedGearId',
+          'inventory',
+          'missionStates',
+          'stats',
+          'activeSeed',
+          'worldDeltas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.photoURL is string
+        && data.photoURL.size() <= 500
+        && data.level is number
+        && data.level >= 1
+        && data.level <= 100
+        && data.xp is number
+        && data.xp >= 0
+        && data.xp <= 10000000
+        && data.coins is number
+        && data.coins >= 0
+        && data.coins <= 10000000
+        && data.skillPoints is number
+        && data.skillPoints >= 0
+        && data.skillPoints <= 100
+        && data.activeCharacterId is string
+        && data.activeCharacterId.size() >= 1
+        && data.activeCharacterId.size() <= 40
+        && data.activeCharacterId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidStringList(data.unlockedCharacters, 10)
+        && isValidStringList(data.unlockedSkills, 20)
+        && isValidStringList(data.discoveredLocations, 20)
+        && isValidStringList(data.ownedGear, 20)
+        && data.equippedGearId is string
+        && data.equippedGearId.size() <= 40
+        && data.inventory is map
+        && data.inventory.keys().size() <= 20
+        && data.missionStates is map
+        && data.missionStates.keys().size() <= 30
+        && data.stats is map
+        && data.stats.keys().size() <= 16
+        && data.activeSeed is number
+        && data.activeSeed >= 0
+        && data.activeSeed <= 999999999
+        && data.worldDeltas is map
+        && data.worldDeltas.keys().size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorldSave(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'seed',
+          'biome',
+          'blockCount',
+          'deltas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'seed',
+          'biome',
+          'blockCount',
+          'deltas',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.seed is number
+        && data.seed >= 0
+        && data.seed <= 999999999
+        && data.biome is string
+        && data.biome.size() >= 1
+        && data.biome.size() <= 60
+        && data.blockCount is number
+        && data.blockCount >= 0
+        && data.blockCount <= 500000
+        && data.deltas is map
+        && data.deltas.keys().size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync player progression, inventory, missions, and active world changes
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'photoURL',
+            'level',
+            'xp',
+            'coins',
+            'skillPoints',
+            'activeCharacterId',
+            'unlockedCharacters',
+            'unlockedSkills',
+            'discoveredLocations',
+            'ownedGear',
+            'equippedGearId',
+            'inventory',
+            'missionStates',
+            'stats',
+            'activeSeed',
+            'worldDeltas',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      match /worldSaves/{saveId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(saveId)
+          && isOwner(userId);
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(saveId)
+          && isOwner(userId)
+          && isValidWorldSave(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(saveId)
+          && isOwner(userId)
+          && isValidWorldSave(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && (
+            // Action: Rename or overwrite saved snapshot
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name',
+              'seed',
+              'biome',
+              'blockCount',
+              'deltas',
+              'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(saveId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+  }
+}
